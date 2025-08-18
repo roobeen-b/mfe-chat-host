@@ -1,16 +1,17 @@
-import { Suspense } from "react";
-import Inquiry from "chat/Chat";
+import InquiryPage from "inquiryPage/InquiryPage";
 import { Routes, Route } from "react-router";
 import { HomePage } from "./pages/Home";
+import InquiryDetailPage from "inquiryDetailPage/InquiryDetailPage";
 
 function App() {
   return (
-    <Suspense fallback={<div>Loading remote...</div>}>
+    <>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/inquiry/*" element={<Inquiry />} />
+        <Route path="/inquiry" element={<InquiryPage />} />
+        <Route path="/inquiry/:id" element={<InquiryDetailPage />} />
       </Routes>
-    </Suspense>
+    </>
   );
 }
 
